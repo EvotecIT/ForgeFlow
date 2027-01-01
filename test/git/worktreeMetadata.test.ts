@@ -30,7 +30,8 @@ describe('worktree metadata', () => {
   it('reads linked worktree metadata from .git file', async () => {
     const root = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'forgeflow-worktree-meta-'));
     try {
-      const worktreePath = path.join(root, 'feature-worktree');
+      const workspace = path.join(root, 'worktrees', 'workspace');
+    const worktreePath = path.join(workspace, 'feature-worktree');
       await fs.promises.mkdir(worktreePath, { recursive: true });
       const dotGitPath = path.join(worktreePath, '.git');
       await fs.promises.writeFile(dotGitPath, 'gitdir: ../repo/.git/worktrees/feature');
@@ -39,7 +40,7 @@ describe('worktree metadata', () => {
       assert.equal(metadata.dotGitKind, 'file');
       assert.equal(metadata.hasGitDir, true);
       assert.equal(metadata.isWorktree, true);
-      assert.equal(metadata.commonDir, normalizeGitCommonDir(path.join(root, 'repo', '.git')));
+      assert.equal(metadata.commonDir, normalizeGitCommonDir(path.join(workspace, 'repo', '.git')));
     } finally {
       await fs.promises.rm(root, { recursive: true, force: true });
     }

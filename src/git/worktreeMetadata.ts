@@ -66,12 +66,11 @@ export function normalizeGitCommonDir(value: string): string {
 
 export function deriveGitDirInfo(gitDirPath: string): { isWorktree: boolean; commonDir: string } {
   const normalized = normalizeGitCommonDir(gitDirPath);
-  const marker = '/worktrees/';
-  const index = normalized.indexOf(marker);
-  if (index < 0) {
+  const worktreesDir = path.dirname(normalized);
+  if (path.basename(worktreesDir) !== 'worktrees') {
     return { isWorktree: false, commonDir: normalized };
   }
-  return { isWorktree: true, commonDir: normalized.slice(0, index) };
+  return { isWorktree: true, commonDir: path.dirname(worktreesDir) };
 }
 
 export function deriveRepoGitDirFromGitDir(gitDirPath: string): string | undefined {
