@@ -4587,7 +4587,7 @@
     "brace-expansion@^5.0.2": "5.1.6",
     "diff": "^8.0.3",
     "fast-uri": "3.1.7",
-    "js-yaml": "4.3.2",
+    "js-yaml": "4.3.3",
     "linkify-it": "5.0.2",
     "lodash": "^4.17.22",
     "markdown-it": "14.2.0",
@@ -4595,8 +4595,8 @@
       "serialize-javascript": "7.1.4"
     },
     "underscore": "1.13.8",
-    "minimatch": "11.0.31",
-    "glob": "14.0.7"
+    "minimatch": "11.0.33",
+    "glob": "15.0.21"
   },
   "dependencies": {
     "jsonc-parser": "^3.3.1"
